@@ -202,7 +202,7 @@ function openAccount(mode) {
     $('#a_go').disabled = true;
     try {
       let j, extra = null;
-      if (up) { extra = { name: $('#a_name').value.trim().slice(0, 80), phone: $('#a_phone').value.trim().slice(0, 30) }; j = await authCall('signup', { email, password, data: extra }); if (!j.access_token) { try { j = await authCall('token?grant_type=password', { email, password }); } catch (e) { showCode(email, password, extra); $('#a_go').disabled = false; return; } } }
+      if (up) { extra = { name: $('#a_name').value.trim().slice(0, 80), phone: $('#a_phone').value.trim().slice(0, 30) }; j = await authCall('signup', { email, password, data: extra }); if (!j.access_token) { try { j = await authCall('token?grant_type=password', { email, password }); } catch (e) { showCode(email, password, extra); return; } } }
       else j = await authCall('token?grant_type=password', { email, password });
       setUser(j, extra); closeLayer();
     } catch (e) { $('#a_err').innerHTML = `<div class="note err">${esc(up ? e.message : t('badcred'))}</div>`; $('#a_go').disabled = false; }
