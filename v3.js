@@ -84,6 +84,7 @@
     const b = e.target.closest('#sm button[data-mi]'); if (!b) return;
     const id = b.dataset.mi, map = { trk: '#/track', how: '#/how', con: '#/support' };
     if (map[id]) { e.stopImmediatePropagation(); e.preventDefault(); $$('#sm').classList.remove('on'); $$('#sm-ov').classList.remove('on'); location.hash = map[id]; route(); }
+    else if (id === 'loc') { e.stopImmediatePropagation(); $$('#sm').classList.remove('on'); $$('#sm-ov').classList.remove('on'); if (window.openLocPicker) window.openLocPicker(); }
     else if (id === 'acct') { e.stopImmediatePropagation(); $$('#sm').classList.remove('on'); $$('#sm-ov').classList.remove('on'); $$('#acctBtn').click(); }
     else if (id === 'home' || id === 'books') { if (location.hash) { history.replaceState(null, '', location.pathname); route(); } }
   }, true);
