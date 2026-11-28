@@ -63,3 +63,10 @@ footer{text-align:center;padding:18px;color:var(--mut)}footer a{color:var(--pri)
 .fchip{display:inline-block;background:#e8f5ee;color:#1f7a50;border-radius:99px;padding:1px 9px;font-size:.78rem;font-weight:800}
 .pr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.prs{position:relative;width:170px;height:24px}.prs input{position:absolute;left:0;top:0;width:100%;margin:0;pointer-events:none;-webkit-appearance:none;background:none;height:24px}.prs input::-webkit-slider-runnable-track{height:4px;background:#cfe3d8;border-radius:4px}.prs input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:all;width:20px;height:20px;border-radius:50%;background:#2e9e6b;border:3px solid #fff;box-shadow:0 1px 5px #0004;margin-top:-8px;cursor:pointer}.prs input::-moz-range-thumb{pointer-events:all;width:16px;height:16px;border-radius:50%;background:#2e9e6b;border:3px solid #fff;cursor:pointer}.prs input::-moz-range-track{height:4px;background:#cfe3d8}
 #o_mapc{height:230px;border-radius:12px;margin-top:8px;z-index:0}
+/* payment badges */
+.paygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:6px}
+.paycard{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;cursor:pointer;font:inherit;font-size:.85rem;text-align:start;transition:border-color .15s,background .15s}
+.paycard:hover{border-color:#94a3b8}
+.paycard.sel{border-color:#16a34a;background:#f0fdf4;font-weight:600}
+.paystrip{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.paychip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;font-size:.78rem}
