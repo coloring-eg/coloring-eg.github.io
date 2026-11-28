@@ -38,7 +38,7 @@
     sm.innerHTML = `<div class="sh"><b>${t('menu')}</b><button class="x2" id="smx" aria-label="close">×</button></div>` +
       item('home', '' + t('mhome')) + item('books', '' + t('mbooks')) + item('cat', '' + t('mshop'), catBtns) + item('fmt', '' + t('mfmt'), fmts) +
       item('off', '' + t('moff'), `<button data-moff="1">${t('moffall')}</button>`, 'offers') +
-      item('trk', '' + t('mtrk')) + item('how', 'ℹ️ ' + t('mhow')) + item('con', '' + t('mcon')) + item('lang', '' + t('mlang'), lg);
+      item('loc', '\u{1F4CD} ' + t('locbtn')) + item('trk', '' + t('mtrk')) + item('how', 'ℹ️ ' + t('mhow')) + item('con', '' + t('mcon')) + item('lang', '' + t('mlang'), lg);
   }
   sm.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
