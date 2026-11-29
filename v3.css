@@ -53,7 +53,7 @@ footer{text-align:center;padding:18px;color:var(--mut)}footer a{color:var(--pri)
 .ph .fr b{font-size:clamp(.82rem,1.7vw,1.05rem);line-height:1.15;font-weight:800}
 .ph .fr small{font-size:.68rem;color:#667}
 .ph em{position:absolute;bottom:7px;font-style:normal;font-weight:700;font-size:.7rem;color:#fff;background:#0004;padding:2px 12px;border-radius:99px}
-#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1f2a2e;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:.95rem;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#1f2a2e;color:#fff;padding:14px 24px;border-radius:99px;font-weight:700;font-size:1.05rem;opacity:0;pointer-events:none;transition:.25s;z-index:300;max-width:90vw;text-align:center;box-shadow:0 10px 30px #0005}#toast.on{opacity:1;transform:translate(-50%,0)}@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.shake{animation:shk .3s ease 2}
 .btn[aria-disabled=true],.plus[aria-disabled=true]{opacity:.55}
 .fly{position:fixed;width:56px;height:56px;border-radius:50%;background:#2e9e6b center/cover;box-shadow:0 6px 18px #0004;border:3px solid #fff;z-index:200;pointer-events:none}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
