@@ -70,3 +70,12 @@ footer{text-align:center;padding:18px;color:var(--mut)}footer a{color:var(--pri)
 .paycard.sel{border-color:#16a34a;background:#f0fdf4;font-weight:600}
 .paystrip{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .paychip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;font-size:.78rem}
+
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;max-width:1080px;margin:0 auto 20px;padding:0 16px}
+.ti{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:.88rem;font-weight:600;color:#33413a;box-shadow:0 1px 3px #1f2a2e0d}
+.ti svg{flex:none;color:var(--pri)}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #1f2a2e22}
+.card .info h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.price{color:#1f7a3d;font-size:1.05rem}
+.btn svg.ic{margin-inline-end:5px;vertical-align:-2px}
+.top{box-shadow:0 1px 8px #1f2a2e12}
