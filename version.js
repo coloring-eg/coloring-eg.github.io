@@ -1,1 +1,1 @@
-window.COL_V=22;fetch('version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.v>window.COL_V&&!sessionStorage.getItem('col_rl')){sessionStorage.setItem('col_rl','1');location.reload()}}).catch(function(){})
+window.COL_V=23;fetch('version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.v>window.COL_V&&!sessionStorage.getItem('col_rl')){sessionStorage.setItem('col_rl','1');location.reload()}}).catch(function(){})
