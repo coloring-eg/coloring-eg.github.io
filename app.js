@@ -13,7 +13,7 @@ const t = (k) => (T[lang][k] ?? T.en[k] ?? k), ar = () => lang === 'ar';
 const $ = (s) => document.querySelector(s), layer = $('#layer');
 const pname = (p) => (ar() && p.name_ar) || p.name_en, pcat = (p) => (ar() && p.category_ar) || p.category, pdet = (p) => (ar() && p.detail_ar) || p.detail_en || '';
 const ageT = (a) => ar() ? String(a).replace(/Ages (\d+) to (\d+)/,'من $1 إلى $2 سنوات').replace(/Any age/i,'كل الأعمار') : a;
-function toast(m) { let e = document.getElementById('toast'); if (!e) { e = document.createElement('div'); e.id = 'toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); } e.textContent = m; e.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => e.className = '', 2800); }
+function toast(m) { let e = document.getElementById('toast'); if (!e) { e = document.createElement('div'); e.id = 'toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); } e.textContent = m; e.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => e.className = '', 4200); }
 const DELIVERY_TIME = { en: 'X days', ar: 'X أيام' };
 function stagesHtml(status) {
   const d1 = ['packed', 'shipped', 'delivered'].includes(status), d2 = ['shipped', 'delivered'].includes(status), d3 = status === 'delivered';
@@ -152,7 +152,7 @@ function openCheckout() {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-fmt],[data-add],[data-buy],[data-open],[data-cat],[data-inc],[data-dec],[data-del],[data-checkout],[data-close]'); if (!a) return;
   if (a.hasAttribute('data-close')) { if (e.target === a || a.tagName === 'BUTTON') closeLayer(); return; }
-  if (a.dataset.buy) { if (a.dataset.na) toast(ar() ? '\u0647\u0630\u0627 \u0627\u0644\u0643\u062a\u0627\u0628 \u0642\u0631\u064a\u0628\u064b\u0627' : 'This book is coming soon.'); else addToCart(a.dataset.buy, a, a.dataset.bf); } else if (a.dataset.add) { if (a.dataset.na) toast(prods.find(x => x.id === a.dataset.add)?.price == null ? (ar() ? 'هذا الكتاب قريبًا، السعر لم يُحدد بعد' : 'Coming soon. The price is not set yet.') : (ar() ? 'هذا المنتج غير متاح حاليًا، قريبًا' : 'Not available yet. Coming soon.')); else pickFormat(a.dataset.add, a); } else if (a.dataset.open) openProduct(a.dataset.open);
+  if (a.dataset.buy) { if (a.dataset.na) { toast(ar() ? '\u0647\u0630\u0627 \u0627\u0644\u0643\u062a\u0627\u0628 \u0642\u0631\u064a\u0628\u064b\u0627' : 'This book is coming soon.'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); } else addToCart(a.dataset.buy, a, a.dataset.bf); } else if (a.dataset.add) { if (a.dataset.na) toast(prods.find(x => x.id === a.dataset.add)?.price == null ? (ar() ? 'هذا الكتاب قريبًا، السعر لم يُحدد بعد' : 'Coming soon. The price is not set yet.') : (ar() ? 'هذا المنتج غير متاح حاليًا، قريبًا' : 'Not available yet. Coming soon.')); else pickFormat(a.dataset.add, a); } else if (a.dataset.open) openProduct(a.dataset.open);
   else if (a.dataset.cat !== undefined) { cat = a.dataset.cat; renderCats(); renderGrid(); }
   else if (a.dataset.fmt) { const id = a.dataset.pid; closeLayer(); addToCart(id, null, a.dataset.fmt); }
   else if (a.dataset.inc) { cart[a.dataset.inc] = Math.min(20, (cart[a.dataset.inc] || 0) + 1); saveCart(); openCart(); renderCartBtn(); }
